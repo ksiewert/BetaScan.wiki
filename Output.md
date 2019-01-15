@@ -1,0 +1,3 @@
+BetaScan outputs a 2 or 3 column tab delimited file, where the first column contains the coordinate of the core variant, and the second column contains its Beta score. If the -SigTest flag is used, the third column is the value of the standardized statistic. Only core SNPs above your minimum folded frequency threshold, specified by -m, will appear in this file.
+
+*Caution: if variant calls within the specified window size of the core variant are not confident, the value of Beta may not be correct, because of artificially elevated or reduced number of mutations. For this reason, we encourage you to use quality filters.*
