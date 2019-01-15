@@ -1,3 +1,4 @@
+## File format
 BetaScan takes in a tab separated file with three columns. The first column contains the coordinate of each variant, and the second contains the frequency of the **derived** allele (note: this is opposite of the BALLET software), in number of haploid individuals, of the variant. However, in practice, for folded Beta only, it doesn't matter if the derived, ancestral, or already folded allele frequency is used in the second column, as BetaScan will fold the frequency anyway. The third column contains the sample size, in number of haploid individuals, that were used to calculate the frequency of that variant. The file should be sorted by position (the unix command sort -g will do this for you). If you are using the Beta2 statistic, substitutions should be coded as SNPs of frequency equal to the sample size.  The scan should be run on each chromosome separately. An example of a sample file is below:
 
 ```
@@ -10,3 +11,6 @@ BetaScan takes in a tab separated file with three columns. The first column cont
 103 10  100
 245 93  96
 ```
+
+## Generating BetaScan format
+The BetaScan format can be generated from several file formats, including plink and vcf, by the toolkit [glactools](https://grenaud.github.io/glactools/). Thank you to Gabriel Renaud for this feature!
