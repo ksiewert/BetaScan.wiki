@@ -16,6 +16,7 @@ BetaScan is a command line program implemented in python.
 * -DivTime: An estimate of the divergence time between your species (only used with the -B2 flag). 
 * -std: Instead of just return the Beta value, also return the standardized Beta value. This is equal to the Beta value divided by the square root of the variance. Note that this calculation is slower than calculating just the Beta values, however we do have plans to speed it up.
 * -theta: An estimate of the genome-wide mutation rate (only used with the -std option). 
+* -thetaMap: Path to a file containing window-based mutation rate.
 
 ### Explanation of parameters
 - w: The sliding window size to use. The expected size of the window in which most of the signal of balancing selection will be found is exponentially distributed with rate rho\*T, where rho is the individual recombination rate, and T is an estimate of the age of the selection in generations. We found that somewhere around the 95th percentile on either side of the core site works well. To calculate the total window size in R, you can use the command 2*qexp(.95, rho*T). Of course, in practice you don't know T, but a ballpark estimate should do.
@@ -31,6 +32,8 @@ BetaScan is a command line program implemented in python.
 * -DivTime:  An estimate of the divergence time between your two species. This can either be obtained from prior demographic inference of your species, or using the BALLET software. In practice, this value affects the relative ranking of loci very little, but will affect the standardized statistic.  To convert from generations (g) to coalescent units (c), the formula is g=c*Ne*2 where Ne is the effective population size.
 
 * -theta: The estimated mutation rate. It's equal to 2*l*N_e*u, where u is the locus neutral mutation rate, Ne is the effective population size and l is the ploidy. This can be based on prior estimates from your species, or you can estimate it from your own data. We have future plans to automate this calculation, but in the meantime you can calculate Watterson's theta on your data.
+
+* -thetaMap: Instead of using a constant mutation-rate across the genome as with the -theta flag, this flag instead allows the user to specify different mutation rates throughout the genome. For more information see the [Mutation Rate Map](https://github.com/ksiewert/BetaScan/wiki/Input-Format) section of the wiki.
 
 
 ### Sample Commands
