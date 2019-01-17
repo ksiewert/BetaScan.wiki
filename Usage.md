@@ -14,8 +14,8 @@ BetaScan is a command line program implemented in python.
 * -o: Output file name (default: print to screen)
 * -B2: Calculate the  Beta2 statistic.
 * -DivTime: An estimate of the divergence time between your species (only used with the -B2 flag). 
-* -SigTest: Instead of just return the Beta value, also return the standardized Beta value. This is equal to the Beta value divided by the square root of the variance. Note that this calculation is slower than calculating just the Beta values, however we do have plans to speed it up.
-* -theta: An estimate of the genome-wide mutation rate (only used with the -SigTest option). 
+* -std: Instead of just return the Beta value, also return the standardized Beta value. This is equal to the Beta value divided by the square root of the variance. Note that this calculation is slower than calculating just the Beta values, however we do have plans to speed it up.
+* -theta: An estimate of the genome-wide mutation rate (only used with the -std option). 
 
 ### Explanation of parameters
 - w: The sliding window size to use. The expected size of the window in which most of the signal of balancing selection will be found is exponentially distributed with rate rho\*T, where rho is the individual recombination rate, and T is an estimate of the age of the selection in generations. We found that somewhere around the 95th percentile on either side of the core site works well. To calculate the total window size in R, you can use the command 2*qexp(.95, rho*T). Of course, in practice you don't know T, but a ballpark estimate should do.
@@ -56,6 +56,6 @@ python BetaScan.py -i < (zcat chr1.beta.gz )
 ```
 To calculate standardized Beta2 with an estimated divergence time of 12.5 and an estimated mutation rate of 0.001:
 ```
-python BetaScan.py -B2 -DivTime 12.5 -SigTest -Theta 0.001 -i SNPFreqsWithSubs.txt
+python BetaScan.py -B2 -DivTime 12.5 -std -Theta 0.001 -i SNPFreqsWithSubs.txt
 ```
 
