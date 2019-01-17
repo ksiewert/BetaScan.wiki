@@ -16,7 +16,7 @@ BetaScan takes in a white-space separated file with three columns. The first col
 The BetaScan format can be generated from several file formats, including plink and vcf, by the toolkit [glactools](https://grenaud.github.io/glactools/). Thank you to Gabriel Renaud for this feature!
 
 ## Mutation Map File Format
-BetaScan allows the user to specify local mutation rates to use in conjunction with the -std flag. To specify that you want BetaScan to use this map, specify its path using the -thetaMap command. This format has three columns: beginning coordinate of window (inclusive), end coordinate of window (exclusive), and mutation rate. Mutation rate should be in terms of 2*l*Ne*u, where u is the per-basepair mutation rate, Ne is the effective population size and l is the ploidy. Note that all SNP positions in your SNP input file must be in a window. An example is below.
+BetaScan allows the user to specify local mutation rates to use in conjunction with the -std flag. To specify that you want BetaScan to use this map, specify its path using the -thetaMap command. This format has three columns: beginning coordinate of window (inclusive), end coordinate of window (exclusive), and mutation rate. Mutation rate should be in terms of 2\*p\*N<sub>e</sub>\*u, where u is the per-basepair mutation rate, N<sub>e</sub> is the effective population size and p is the ploidy. Note that all SNP positions in your SNP input file must be in a window. An example is below.
 ```
 1 100 .01
 100 190 .005
