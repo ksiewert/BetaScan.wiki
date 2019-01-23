@@ -15,7 +15,7 @@ BetaScan takes in a white-space separated file with three columns. The first col
 ## Generating BetaScan format
 The BetaScan format can be generated from several file formats, including vcf, bam and plink, by the toolkit [glactools](https://grenaud.github.io/glactools/). Thank you to Gabriel Renaud for this feature! 
 
-To use glactools with BetaScan you will first want to convert your vcf, bam or plink file to acf file format (see glactools documentation). In practice, you can pipe the output of the acf conversion step directly to glactools acf2betascan, but below I assume you've generated a acf file named yourfile.acf.gz. The second step is to use the program acf2betascan to convert to BetaScan format:
+To use glactools with BetaScan you will first want to convert your vcf, bam or plink file to acf file format (see glactools documentation). In practice, you can pipe the output of the acf conversion step directly to glactools acf2betascan, but below I assume you've generated an acf file named yourfile.acf.gz. The second step is to use the program acf2betascan to convert to BetaScan format:
 
 1) If you are using an unfolded site frequency spectrum (due to using the --apo flag or usepopsrootanc program), then use either the --useanc or --useroot command. The --useroot will use the root to call ancestral/derived states while --useanc uses an estimation of the ancestral state in the common ancestor to your population of interest and the root.  We recommend --useanc in most cases.
 ```
