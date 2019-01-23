@@ -13,7 +13,20 @@ BetaScan takes in a white-space separated file with three columns. The first col
 ```
 
 ## Generating BetaScan format
-The BetaScan format can be generated from several file formats, including plink and vcf, by the toolkit [glactools](https://grenaud.github.io/glactools/). Thank you to Gabriel Renaud for this feature!
+The BetaScan format can be generated from several file formats, including vcf, bam and plink, by the toolkit [glactools](https://grenaud.github.io/glactools/). Thank you to Gabriel Renaud for this feature! 
+
+To use glactools with BetaScan you will first want to convert your vcf, bam or plink file to acf file format (see glactools documentation). In practice, you can pipe the output of the acf conversion step directly to glactools acf2betascan, but below I assume you've generated a acf file named yourfile.acf.gz. The second step is to use the program acf2betascan to convert to BetaScan format:
+
+1) If you are using an unfolded site frequency spectrum (due to using the --apo flag or usepopsrootanc program), then use either the --useanc or --useroot command. Below I've shown the command with --useanc.:
+
+```
+glactools acf2betascan --useanc yourfile.acf.gz > 1kg_betascanform.txt
+```
+
+2) If you're using a folded site frequency spectrum (remember to use the -fold flag in BetaScan as well!): 
+```
+glactools acf2betascan --fold yourfile.acf.gz > 1kg_betascanform_folded.txt
+```
 
 ## Mutation Rate Map
 BetaScan allows the user to specify local mutation rates to use in conjunction with the -std flag. To specify that you want BetaScan to use this map, specify its path using the -thetaMap command. This format has three columns: beginning coordinate of window (inclusive), end coordinate of window (exclusive), and mutation rate. Mutation rate should be in terms of 2\*p\*N<sub>e</sub>\*u, where u is the per-basepair mutation rate, N<sub>e</sub> is the effective population size and p is the ploidy. Note that all SNP positions in your SNP input file must be in a window. An example is below.
