@@ -17,7 +17,7 @@ We first obtain the 1000 genomes data. We need two files for glactools: the fast
 wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/human_g1k_v37.fasta.fai
 wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz
 glactools vcfm2acf --onlyGT --fai human_g1k_v37.fasta.fai ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz > 1kg_chr6.acf.gz
-glactools acf2betascan --fold 1kg_chr6.acf.gz > 1kg_chr6.beta
+glactools acf2betascan --fold 1kg_chr6.acf.gz > 1kg_chr6.beta.txt
 
 ```
 
