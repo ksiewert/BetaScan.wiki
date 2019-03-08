@@ -78,21 +78,18 @@ wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/human_g1k_v37.
 wget https://sid.erda.dk/share_redirect/f2hHSEpl8w -O all.epo.gz
 wget https://sid.erda.dk/share_redirect/et5TpffnmS -O all.epo.gz.tbi
 wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz
+wget https://github.com/ksiewert/BetaScan/blob/master/AFRsubset_fortutorial.txt
+vcftools --gzvcf ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz --chr 6 --from-bp 1 --to-bp 40000000 --keep AFRsubset_fortutorial.txt --recode --mac 1 --out chr6.AFRsubset
 ```
 Next, we use these files to generate BetaScan format. The --useanc flag will cause glactools to use the chimpanzee information from the epo file to call ancestral/derived alleles and substitutions.
 ``` 
-glactools vcfm2acf --onlyGT --epo all.epo.gz --fai human_g1k_v37.fasta.fai ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz > 1kg_chr6.acf.gz
-glactools acf2betascan --useanc 1kg_chr6.acf.gz > 1kg_chr6.beta.gz
+glactools vcfm2acf --onlyGT --epo all.epo.gz --fai human_g1k_v37.fasta.fai chr6.AFRsubset.recode.vcf > 1kg_chr6.AFRsubset.acf.gz
+glactools acf2betascan --useanc 1kg_chr6.AFRsubset.acf.gz | gzip > 1kg_chr6.beta.gz
 ```
-Finally, to run BetaScan. If you want to use the Beta1 statistic, which does not use substitutions, the command is:
+You'll notice that unlike for the folded scan, some of the SNPs in this file have frequency over 50%. This is because the derived allele (the nucleotide not found in chimp) is at higher frequency than the ancestral allele. Finally, to run BetaScan with this unfolded data the command is:
 ```
-python BetaScan.py -i 1kg_chr6.beta.txt -o 1kg_chr6.betascores.txt
+python BetaScan.py -i 1kg_chr6.beta.gz -o 1kg_chr6.betascores.txt
 ```
-If you want to use the Beta2 statistic:
-```
-python BetaScan.py -i 1kg_chr6.beta.txt -o 1kg_chr6.betascores.txt -B2 -theta 12.5
-```
-Here, 12.5 is an estimate of speciation time between human and chimpanzee (in coalescent units...see [Usage](https://github.com/ksiewert/BetaScan/wiki/Usage) for more info). This estimate was obtained using [the BALLET software](http://www.personal.psu.edu/mxd60/ballet.html). If you have an estimate of speciation time from a different source, you can use that. Unless the estimate of speciation time you use is wildly off, Beta scores should be fairly unaffected.
 
 
 This tutorial covers only Beta scans with very few modifications to default parameters. We recommend looking into the -thetaMap and -std options if you want to standardize Beta (i.e. divide by the standard deviation). We also highly recommend changing the window size using the -w flag if your species has a different recombination rate than humans. For more information on these options and guidance on their values, see [the Usage page of the wiki](https://github.com/ksiewert/BetaScan/wiki/Usage).
