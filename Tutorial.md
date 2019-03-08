@@ -1,8 +1,8 @@
-This page will walk you through how to use BetaScan, starting with vcf files and ending with Beta Scores. It uses the toolkit [glactools](https://grenaud.github.io/glactools/) to generate BetaScan format from vcfs. If you already have your data in BetaScan format, then you can skip the steps which use glactools.
+This page will walk you through how to use BetaScan, starting with vcf files and ending with Beta Scores. It uses the toolkit [glactools](https://grenaud.github.io/glactools/) for file format conversion. If you already have your data in BetaScan format, then you can skip the steps which use glactools.
 
 The first decision you must make is if you are going to use an outgroup sequence. An outgroup sequence can be useful for two things:
 
-1) **Calling ancestral alleles.** An ancestral allele is the older nucleotide at a position (the one that was in the population before the mutation caused a polymorphism at that basepair). This is how the Beta1 statistic using an outgroup.
+1) **Calling ancestral alleles.** An ancestral allele is the older nucleotide at a position (the one that was in the population before the mutation caused a polymorphism at that basepair). This is how the Beta1 statistic uses an outgroup.
 2) **Calling substitutions.** Substitutions are positions at which the nucleotide in the outgroup (e.g. chimpanzee) is different than the nucleotide in your species of interest (e.g. human). Doing both this and (1) is how the Beta2 statistic uses an outgroup.
 
 Using an outgroup sequence to do (1) improves power a good amount, while using it to do (2) improves power slightly. So if you do have an outgroup available, we recommend using it, but if not then you will still be well equipped for a genome-wide scan for balancing selection.
@@ -69,9 +69,9 @@ wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr6.phase3_s
 Next, we use these files to generate BetaScan format. The --useanc flag will cause glactools to use the chimpanzee information from the epo file to call ancestral/derived alleles and substitutions.
 ``` 
 glactools vcfm2acf --onlyGT --epo all.epo.gz --fai human_g1k_v37.fasta.fai ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz > 1kg_chr6.acf.gz
-glactools acf2betascan --epo all.epo.gz --useanc 1kg_chr6.acf.gz > 1kg_chr6.beta.gz
+glactools acf2betascan --useanc 1kg_chr6.acf.gz > 1kg_chr6.beta.gz
 ```
-Finally, to run BetaScan. If you want to use the Beta1 statistic, which does not use substitutions the command is:
+Finally, to run BetaScan. If you want to use the Beta1 statistic, which does not use substitutions, the command is:
 ```
 python BetaScan.py -i 1kg_chr6.beta.txt -o 1kg_chr6.betascores.txt
 ```
