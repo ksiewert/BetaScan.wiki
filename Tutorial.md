@@ -23,7 +23,7 @@ vcftools --gzvcf ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genoty
 We then run these files through glactools vcfm2acf to convert them to acf format. Then we use glactools acf2betascan to convert from acf format to betascan. 
 ```
 glactools vcfm2acf --onlyGT --fai human_g1k_v37.fasta.fai chr6.AFRsubset.recode.vcf > 1kg_chr6.AFRsubset.acf.gz
-glactools acf2betascan --fold 1kg_chr6.AFRsubset.acf.gz | gzip> 1kg_chr6.AFRsubset.beta.txt.gz
+glactools acf2betascan --fold 1kg_chr6.AFRsubset.acf.gz | gzip > 1kg_chr6.AFRsubset.beta.txt.gz
 ```
 
 Or alternatively, the above commands all in one line. This allows you to generate betascan format without having intermediate files saved on your computer:
