@@ -12,13 +12,18 @@ The sections below walk through how to generate BetaScores for two situations: n
 ## Running BetaScan with no outgroup
 If no outgroup is available, then we only need vcfs from your species of interest. As an example, we will use chromosome 6 from the 1000 genomes project, which contains the MHC region. The MHC contains many variants thought to be under balancing selection, so it's a good positive control.
 
-We first obtain the 1000 genomes data. We need two files for glactools: the fasta file (human_g1k_v37.fasta.fai) which contains the reference genome, and the genotypes for the individuals (ALL.chr6.integrated_phase1_v3.20101123.snps_indels_svs.genotypes.vcf.gz). We then run these files through glactools vcfm2acf to convert them to acf format. This operation can take a few hours. Finally, we use glactools acf2betascan to convert from acf format to betascan. 
-```
+We first obtain the 1000 genomes data. We need two files for glactools: the fasta file (human_g1k_v37.fasta.fai) which contains the reference genome, and the genotypes for the individuals (ALL.chr6.integrated_phase1_v3.20101123.snps_indels_svs.genotypes.vcf.gz). Because the number of individuals is so large in the 1000 genomes project, we will also use vcftools to select a subset of individuals and a subset of the chromosome so that the file conversion steps in this tutorial don't take hours. If you don't have vcftools, you can skip using it and pass vcfm2acf the full vcf.gz file from 1000 genomes.
+ ```
 wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/human_g1k_v37.fasta.fai
 wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz
-glactools vcfm2acf --onlyGT --fai human_g1k_v37.fasta.fai ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz > 1kg_chr6.acf.gz
-glactools acf2betascan --fold 1kg_chr6.acf.gz > 1kg_chr6.beta.txt
+wget https://github.com/ksiewert/BetaScan/blob/master/AFRsubset_fortutorial.txt
+vcftools --gzvcf ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz --chr 6 --from-bp 1 --to-bp 40000000 --keep AFRsubset_fortutorial.txt --recode --mac 1 --out chr6.AFRsubset
+```
 
+We then run these files through glactools vcfm2acf to convert them to acf format. Then we use glactools acf2betascan to convert from acf format to betascan. 
+```
+glactools vcfm2acf --onlyGT --fai human_g1k_v37.fasta.fai chr6.AFRsubset.recode.vcf > 1kg_chr6.AFRsubset.acf.gz
+glactools acf2betascan --fold 1kg_chr6.AFRsubset.acf.gz > 1kg_chr6.AFRsubset.beta.txt
 ```
 
 Or alternatively, the above commands all in one line. This allows you to generate betascan format without having intermediate files saved on your computer:
@@ -26,35 +31,43 @@ Or alternatively, the above commands all in one line. This allows you to generat
 glactools vcfm2acf --onlyGT --fai <( wget -q -O /dev/stdout
 ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/human_g1k_v37.fasta.fai
 ) <(wget -q -O /dev/stdout
-ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase1/analysis_results/integrated_call_sets/ALL.chr6.integrated_phase1_v3.20101123.snps_indels_svs.genotypes.vcf.gz)
-|  glactools acf2betascan --fold > 1kg_chr6.beta.txt
+ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase1/analysis_results/integrated_call_sets/ALL.chr6.integrated_phase1_v3.20101123.snps_indels_svs.genotypes.vcf.gz | vcftools --gzvcf - --chr 6 --from-bp 1 --to-bp 40000000 --keep AFRsubset_fortutorial.txt --recode --mac 1 --stdout )
+|  glactools acf2betascan --fold - > 1kg_chr6.beta.txt
 
 ```
-Now, we have a BetaScan formatted file. If we look at the top of this file, it looks like this:
+Now, we have a BetaScan formatted file. If we look at the head of this file (1kg_chr6.beta.txt), it looks like this:
 ```
-63854	1	5008
-63979	334	5008
-63980	354	5008
-73938	8	5008
-86839	3	5008
+63979	1	20
+63980	1	20
+100100	2	20
+100112	1	20
+100114	1	20
+100116	6	20
+117271	4	20
+143500	8	20
+145008	3	20
+145579	2	20
 ```
-This section covers basepairs 63854-86839 of chr6. Allele frequencies range from singletons to SNPs of frequency 354/5008. There are 5008 haploid genomes (i.e. 2504 diploids) in the vcf file at these positions. You'll notice that in this file all frequencies are the minor allele frequency (the frequency of the less common allele). This is because Beta1 uses a folded/minor allele site frequency spectrum.
+This section covers basepairs 63979-145579 of chr6. Allele frequencies range from singletons to 40%. There are 20 haploid genomes (i.e. 10 diploids) in the vcf file at these positions. You'll notice that in this file all frequencies are the minor allele frequency (the frequency of the less common allele). This is because Beta1 uses a folded/minor allele site frequency spectrum.
 
-We next want to run BetaScan. This will take a few minutes on a typical machine.
+We next want to run BetaScan.
 ```
 python BetaScan.py -i 1kg_chr6.beta.txt -fold -o 1kg_chr6.betascores.txt
 ```
 The head of the output looks like:
 ```
 Position	Beta1*
-63854	-0.010156
-63979	0.058091
-63980	0.059494
-73938	0.0
-86839	0.0
-
+63979	0.209713
+63980	0.209713
+100100	0.024024
+100112	0.131487
+100114	0.131487
+100116	-0.68808
+117271	0.0
+143500	0.0
+145008	0.0
 ```
-The first column is the positions and the second column is the Beta1* scores. You'll notice that some of the scores are 0.0. This is because there are no SNPs within 500bp (the default window size on either side of the core SNP). If you sort the file by Beta Score, you'll see that the top scoring SNP is at position 32530754. This SNP is in the MHC region, which is reassuring.
+The first column is the positions and the second column is the Beta1* scores. You'll notice that some of the scores are 0.0. This is because there are no SNPs within 500bp (the default window size on either side of the core SNP). If you sort the file by Beta Score, you'll see that the top scoring SNP is at position 32525747. This SNP is in the MHC region, which is reassuring.
 
 For more details on running BetaScan see [the input format section of the wiki](https://github.com/ksiewert/BetaScan/wiki/Input-Format) and [the output section of the wiki](https://github.com/ksiewert/BetaScan/wiki/Output).
 
