@@ -23,7 +23,7 @@ vcftools --gzvcf ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genoty
 We then run these files through glactools vcfm2acf to convert them to acf format. Then we use glactools acf2betascan to convert from acf format to betascan. 
 ```
 glactools vcfm2acf --onlyGT --fai human_g1k_v37.fasta.fai chr6.AFRsubset.recode.vcf > 1kg_chr6.AFRsubset.acf.gz
-glactools acf2betascan --fold 1kg_chr6.AFRsubset.acf.gz > 1kg_chr6.AFRsubset.beta.txt
+glactools acf2betascan --fold 1kg_chr6.AFRsubset.acf.gz | gzip> 1kg_chr6.AFRsubset.beta.txt.gz
 ```
 
 Or alternatively, the above commands all in one line. This allows you to generate betascan format without having intermediate files saved on your computer:
@@ -33,7 +33,7 @@ ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/human_g1k_v37.fasta
 ) <(wget -q -O /dev/stdout
 ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase1/analysis_results/integrated_call_sets/ALL.chr6.integrated_phase1_v3.20101123.snps_indels_svs.genotypes.vcf.gz 
 | vcftools --gzvcf - --chr 6 --from-bp 1 --to-bp 40000000 --keep AFRsubset_fortutorial.txt --recode --mac 1 --stdout )
-|  glactools acf2betascan --fold - > 1kg_chr6.beta.txt
+|  glactools acf2betascan --fold - | gzip > 1kg_chr6.beta.txt.gz
 ```
 Now, we have a BetaScan formatted file. If we look at the head of this file (1kg_chr6.beta.txt), it looks like this:
 ```
@@ -52,7 +52,7 @@ This section covers basepairs 63979-145579 of chr6. Allele frequencies range fro
 
 We next want to run BetaScan.
 ```
-python BetaScan.py -i 1kg_chr6.beta.txt -fold -o 1kg_chr6.betascores.txt
+python BetaScan.py -i 1kg_chr6.AFRsubset.beta.txt.gz -fold -o 1kg_chr6.betascores.txt
 ```
 The head of the output looks like:
 ```
