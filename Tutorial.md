@@ -72,7 +72,7 @@ The first column is the positions and the second column is the Beta1* scores. Yo
 For more details on running BetaScan see [the input format section of the wiki](https://github.com/ksiewert/BetaScan/wiki/Input-Format) and [the output section of the wiki](https://github.com/ksiewert/BetaScan/wiki/Output).
 
 ## Using an outgroup
-We first obtain the 1000 genomes data as before. To call ancestral alleles we also need to have outgroup information. To do this glactools uses an epo file, which gives information about variant states in primate outgroups.
+We first obtain the 1000 genomes data as before. To call ancestral alleles we also need to have outgroup information. To do this glactools uses an epo file, which gives information about variant states in outgroups. The epo file downloaded below is for primates. If you are using a non-primate species, then you will want to use glactool's usepopsrootanc to specify 2 populations to use as the ancestral and root populations, followed by glactool's replaceanc function.
 ```
 wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/human_g1k_v37.fasta.fai
 wget https://sid.erda.dk/share_redirect/f2hHSEpl8w -O all.epo.gz
