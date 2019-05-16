@@ -13,15 +13,15 @@ If you have an unfolded site frequency spectrum, but don't have substitution inf
 
 If you have substitution information and a unfolded site frequency spectrum, use Beta2. 
 
-#### I have frequency information I calculated using the --freq command in vcftools. How do I convert the vcf output format to the BetaScan output format?
+#### I have frequency information I calculated using the --freq command in vcftools (and the --derived flag if I'm using the unfolded betascan). How do I convert the vcf output format to the BetaScan output format?
 
 The toolkit [glactools](https://grenaud.github.io/glactools/) is able to convert between vcfs and BetaScan format and is probably the most robust way to do this. 
 
 Alternatively, you can use the following command in unix:
 ```
-awk -F "\t|:" '(NR>1) && ($6!='0') && ($6!='1') && ($3=='2') {OFS="\t"; print$2,$6*$4,$4}' yourfile.frq
+awk -F "\t|:" '(NR>1) && ($8!='0') && ($8!='1') && ($3=='2') {OFS="\t"; print$2,$8*$4,$4}' yourfile.frq
 ```
-This command reformats the .frq file and filters out positions that have more than 2 possible alleles, or are at frequency 0 or 100%. Make sure that you use the fold command if you haven't called ancestral/derived alleles. If you have called them, then this awk script assumes that the derived allele is the first allele listed in the .frq file outputted by vcftoos. Also, please double check that this command outputs the right thing from your .frq file! There could always be variations in the .frq format I don't know about.
+This command reformats the .frq file and filters out positions that have more than 2 possible alleles, or are at frequency 0 or 100%. Make sure that you use the fold command if you haven't called ancestral/derived alleles. If you have called them, then this awk script assumes that the derived allele is the second allele listed in the .frq file outputted by vcftools, as it is when you use the --derived flag. Also, please double check that this command outputs the right thing from your .frq file! There could always be variations in the .frq format I don't know about.
 
 #### I ran some simulations using the simulation software SLiM, and want to convert them into BetaScan format. Is there an easy way to do this?
 
