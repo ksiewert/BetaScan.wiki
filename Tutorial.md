@@ -71,7 +71,7 @@ The first column is the positions and the second column is the Beta1* scores. Yo
 
 For more details on running BetaScan see [the input format section of the wiki](https://github.com/ksiewert/BetaScan/wiki/Input-Format) and [the output section of the wiki](https://github.com/ksiewert/BetaScan/wiki/Output).
 
-## Using an outgroup
+## Using an outgroup to call ancestral alleles
 We first obtain the 1000 genomes data as before. To call ancestral alleles we also need to have outgroup information. To do this glactools uses an epo file, which gives information about variant states in outgroups. The epo file downloaded below is for primates. If you are using a non-primate species, then you will want to use glactool's usepopsrootanc to specify 2 populations to use as the ancestral and root populations, followed by glactool's replaceanc function.
 ```
 wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/human_g1k_v37.fasta.fai
@@ -93,3 +93,15 @@ python BetaScan.py -i 1kg_chr6.beta.gz -o 1kg_chr6.betascores.txt
 
 
 This tutorial covers only Beta scans with very few modifications to default parameters. We recommend looking into the -thetaMap and -std options if you want to standardize Beta (i.e. divide by the standard deviation). We also highly recommend changing the window size using the -w flag if your species has a different recombination rate than humans. For more information on these options and guidance on their values, see [the Usage page of the wiki](https://github.com/ksiewert/BetaScan/wiki/Usage).
+
+## Using an outgroup to call substitutions and ancestral alleles
+To call substitutions, the directions are very similar to the above section, but with different flags in glactools and Betascan. In glactools, we will use the --misroot and --useroot flag to call substitutions as positions where the allele of the species under consideration differs from the outgroup (in other words, root) allele.
+
+```
+vcftools --gzvcf ALL.chr6.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz --chr 6 --from-bp 1 --to-bp 40000000 --keep AFRsubset_fortutorial.txt --recode --mac 1 --stdout | glactools vcfm2acf --epo /project/voight_datasets/hg19/hg19_6primate_alignment/all.epo.gz --misroot --onlyGT --fai /project/voight_datasets/1kg/phaseIII_2013/human_g1k_v37.fasta.fai - | glactools acf2betascan --useroot - | gzip >  1kg_chr6.beta.gz
+```
+
+Now, we can calculate the Beta2 statistic. Note that an estimate of the divergence time in coalescent units is needed. For further discussion, see the [-DivTime flag explanation](https://github.com/ksiewert/BetaScan/wiki/Basic-Usage).
+```
+python BetaScan.py -B2 -DivTime 12.5 -i 1kg_chr6.beta.gz -o 1kg_chr6.betascores.txt
+```
