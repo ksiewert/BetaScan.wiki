@@ -17,6 +17,7 @@ BetaScan is a command line program implemented in python.
 * -std: Instead of just return the Beta value, also return the standardized Beta value. This is equal to the Beta value divided by the square root of the variance. Note that this calculation is slower than calculating just the Beta values, however we do have plans to speed it up.
 * -theta: An estimate of the genome-wide mutation rate (only used with the -std option). 
 * -thetaMap: Path to a file containing window-based mutation rate.
+* -onewin: Instead of using a sliding window, calculate Beta using all SNPs in input file
 
 ### Explanation of parameters
 - w: The sliding window size to use. The expected size of the window in which most of the signal of balancing selection will be found is exponentially distributed with rate rho\*T, where rho is the individual recombination rate, and T is an estimate of the age of the selection in generations. We found that somewhere around the 95th percentile on either side of the core site works well. To calculate the total window size in R, you can use the command 2*qexp(.95, rho*T). Of course, in practice you don't know T, but a ballpark estimate should do.
@@ -34,6 +35,8 @@ BetaScan is a command line program implemented in python.
 * -theta: The estimated mutation rate. It's equal to 2*l*N_e*u, where u is the locus neutral mutation rate, Ne is the effective population size and l is the ploidy. This can be based on prior estimates from your species, or you can estimate it from your own data. We have future plans to automate this calculation, but in the meantime you can calculate Watterson's theta on your data.
 
 * -thetaMap: Instead of using a constant mutation-rate across the genome as with the -theta flag, this flag instead allows the user to specify different mutation rates throughout the genome. For more information see the [Mutation Rate Map](https://github.com/ksiewert/BetaScan/wiki/Input-Format) section of the wiki.
+
+* -onewin: Instead of using a sliding window approach, Beta will be calculated using on SNPs and substitutions in the input file. This can be useful if you have a locus you want to calculate Beta on the entirety of (instead of just in units of -w basepairs). The input file format is the same as the standard format, but the position column can contain any arbitrary numbers, instead of needing to be basepairs. For instance, you could have the position column be in cM or some arbitrary SNP identifier number. This flag can be used with any of the three beta statistics but will only return standardized statistics, as Beta calculated on arbitrary window sizes are not comparable with each other and their significance cannot be assessed. Currently, the background mutation rate in the region is automatically calculated using Watterson's estimator on all SNPs in the region.
 
 
 ### Sample Commands
