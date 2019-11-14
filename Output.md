@@ -11,7 +11,7 @@ awk 'NR>1 {print "chrZ",$1,$1+1,$2}' Betaoutput.txt > Betaoutput.bed
 ```
 
 2. **Look at the top scores**
-To look at the top scores you can use a simple sort command in your terminal:
+To look at the top scores you can use a simple sort command in your terminal. Note that high, positive values of Beta are evidence of balancing selection. Negative values of Beta don't have a significant meaning and should not be interpreted as evidence of selection. By chance, you would expect a fairly even distribution of both positive and negative scores. If you only see positive or only see negative scores, this could be a sign that something is going wrong.
 ```
 sort -g -k 2 Betaoutput.txt | head
 ```
