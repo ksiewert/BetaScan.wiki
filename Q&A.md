@@ -35,10 +35,10 @@ The first thing to note is that SLiM has more than one output file format, and t
 
 #### What are some common mistakes when using BetaScan?
 
-One common one is applying BetaScan (or other tests for balancing selection) to heavily structured populations. If the TMRCA of these subpopulations is long enough, BetaScan may not be able to distinguish SNPs that have a long TMRCA due to balancing selection from ones that have a long TMRCA due to population substructure. if you apply BetaScan to such a sample, it's important to look at each site and make sure it is shared between the different subpopulations.
+One common one is applying BetaScan (or other tests for balancing selection) to heavily structured populations. If the TMRCA of these subpopulations is long enough, BetaScan may not be able to distinguish SNPs that have a long TMRCA due to balancing selection from ones that have a long TMRCA due to population substructure. if you apply BetaScan to such a sample, it's important to look at each SNP and make sure it is shared between the different subpopulations and looks balanced in both of them.
 
-It's also common to get poor quality results because of a poor genome assembly or poor variant calling. It's important to apply tests for selection on regions where you are confident in the variant calls.
+It's also common to get poor quality results because of a poor genome assembly or poor variant calling. It's important to only apply tests for selection on regions where you are confident in the variant calls.
 
 In addition, BetaScan has only been tested on diploid organisms. Hypothetically, it may be fine to apply to species of higher (but not lower) ploidy, but do so cautiously.
 
-Finally, we always recommend doing simulations using appropriate demographic parameters for your species to verify that BetaScan (or any other scan for selection) is appropriate for use. We know this is a pain, but it's the responsible thing to do. Recombination rates, mutation rates, population substructure, ploidy etc. all can determine whether a test for selection is suitable.
+Finally, we always recommend doing simulations using appropriate demographic parameters for your species to verify that BetaScan (or any other scan for selection) is appropriate for use. We know this is a pain, but it's the responsible thing to do. Recombination rates, mutation rates, population substructure, ploidy etc. all can determine whether a test for selection is suitable. For example, in species where the recombination rate is much higher than the mutation rate, haplotypes may break down faster than they can accumulate signals of balancing selection.
