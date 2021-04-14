@@ -35,7 +35,7 @@ The first thing to note is that SLiM has more than one output file format, and t
 
 #### What are some common mistakes when using BetaScan?
 
-One common one is applying BetaScan (or other tests for balancing selection) to heavily structured populations. If the TMRCA of these subpopulations is long enough, BetaScan may not be able to distinguish SNPs that have a long TMRCA due to balancing selection from ones that have a long TMRCA due to population substructure. if you apply BetaScan to such a sample, it's important to look at each SNP and make sure it is shared between the different subpopulations and looks balanced in both of them.
+One common one is applying BetaScan (or other tests for balancing selection) to heavily structured populations. If the TMRCA of these subpopulations is long enough, BetaScan may not be able to distinguish SNPs that have a long TMRCA due to balancing selection from ones that have a long TMRCA due to population substructure. if you apply BetaScan to such a sample, it's important to look at each SNP and make sure it is shared between the different subpopulations.
 
 It's also common to get poor quality results because of a poor genome assembly or poor variant calling. It's important to only apply tests for selection on regions where you are confident in the variant calls.
 
